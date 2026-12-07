@@ -1,24 +1,24 @@
-"use client";
-import { Shield, Code, User, Send } from "lucide-react";
+const links = [
+  ["#proyectos", "Proyectos"],
+  ["#experiencia", "Experiencia"],
+  ["#sobre-mi", "Sobre mí"],
+];
 
 export default function Navbar() {
   return (
-    <nav className="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <span className="text-cyan-500 font-bold text-xl tracking-tighter italic">JJ</span>
-        
-        <div className="hidden md:flex gap-8 text-sm font-medium">
-          <a href="#proyectos" className="hover:text-cyan-400 transition-colors flex items-center gap-2">
-            <Code size={16} /> Proyectos
-          </a>
-          <a href="#sobre-mi" className="hover:text-cyan-400 transition-colors flex items-center gap-2">
-            <User size={16} /> Sobre mí
-          </a>
-          <a href="#contacto" className="bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-2 rounded-full transition-all flex items-center gap-2">
-            <Send size={14} /> Hablemos
-          </a>
+    <header className="sticky top-0 z-50 bg-cobalt text-white">
+      <nav aria-label="Principal" className="wrap flex h-16 items-center justify-between gap-3">
+        <a href="#inicio" className="font-display text-xl font-extrabold">
+          <span aria-hidden>JJ</span>
+          <span className="sr-only">Inicio</span>
+        </a>
+        <div className="flex items-center gap-3 text-xs font-medium sm:gap-7 sm:text-sm">
+          {links.map(([href, label]) => (
+            <a key={href} href={href} className="py-2 hover:text-cable">{label}</a>
+          ))}
+          <a href="#contacto" className="rounded-full bg-cable px-3 py-2 font-semibold text-ink sm:px-4">Contacto</a>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

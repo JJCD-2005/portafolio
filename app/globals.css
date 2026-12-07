@@ -1,18 +1,34 @@
 @import "tailwindcss";
 
-@layer base {
-  body {
-    @apply bg-[#020617] text-slate-200 antialiased;
-    background-image:
-      radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.15) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, rgba(30, 58, 138, 0.15) 0px, transparent 50%);
-    background-attachment: fixed;
-  }
+@theme inline {
+  --font-display: var(--font-bricolage), sans-serif;
+  --font-sans: var(--font-instrument), sans-serif;
+  --color-cobalt: #1d3bd1;
+  --color-ink: #0c1440;
+  --color-paper: #eef1fb;
+  --color-cable: #ffc62b;
 }
 
-/* Esto asegura que los bordes y efectos de vidrio funcionen */
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display font-extrabold tracking-tight text-balance; }
+  :focus-visible { outline: 3px solid var(--color-cable); outline-offset: 3px; box-shadow: 0 0 0 6px var(--color-ink); }
+}
+
 @layer components {
-  .glass {
-    @apply bg-slate-900/40 backdrop-blur-md border border-slate-800/50 hover:border-cyan-500/30 transition-all;
-  }
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
+  .btn { @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold transition-transform hover:-translate-y-0.5; }
+}
+
+/* Solo transform, opacity y trazo: barato de pintar */
+.packet { stroke-dasharray: 2 98; animation: flow 3s linear infinite; }
+@keyframes flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.appear { animation: appear 0.35s ease-out both; }
+@keyframes appear { from { opacity: 0; transform: translateY(12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .packet { display: none; }
 }

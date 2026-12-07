@@ -1,24 +1,18 @@
-// app/layout.tsx
 import "./globals.css";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 
-const inter = Inter({ subsets: ["latin"] });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
+const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument" });
 
 export const metadata = {
-  title: "Portafolio Profesional",
-  description: "Desarrollador de software y entusiasta de la ciberseguridad",
+  title: "Juan José Cadavid | Redes, seguridad y software",
+  description: "Estudiante de Ingeniería de Sistemas en Pereira. Redes, ciberseguridad y desarrollo web con Python.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className="scroll-smooth">
-      <body className={`${inter.className} bg-slate-950 text-slate-200 antialiased`}>
-        {children}
-      </body>
+    <html lang="es" className={`${display.variable} ${body.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

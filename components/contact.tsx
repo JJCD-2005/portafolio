@@ -1,32 +1,15 @@
-"use client";
-import { Mail, MessageSquare, Send } from "lucide-react";
-
 export default function Contact() {
   return (
-    <section id="contacto" className="py-24 px-6 max-w-4xl mx-auto text-center">
-      <div className="p-12 rounded-[2.5rem] bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 relative overflow-hidden">
-        {/* Decoración */}
-        <div className="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl"></div>
-        
-        <h2 className="text-4xl font-black text-white mb-6">¿Tienes un proyecto en mente?</h2>
-        <p className="text-slate-400 mb-10 text-lg">
-          Estoy abierto a colaboraciones, proyectos freelance o simplemente a charlar sobre tecnología.
-        </p>
-
-        <div className="flex flex-wrap justify-center gap-4">
-          <a 
-            href="mailto:juanjoseca60@gmail.com" 
-            className="flex items-center gap-3 px-8 py-4 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-2xl transition-all shadow-xl shadow-cyan-900/20"
-          >
-            <Mail size={20} /> Enviar Correo
-          </a>
-          <a 
-            href="https://wa.me/+573175625084" 
-            target="_blank"
-            className="flex items-center gap-3 px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-2xl transition-all border border-slate-700"
-          >
-            <MessageSquare size={20} className="text-cyan-500" /> WhatsApp
-          </a>
+    <section id="contacto" className="bg-cable py-20 md:py-28">
+      <div className="wrap">
+        <h2 className="max-w-3xl text-4xl md:text-7xl">Hablemos de tu proyecto o vacante</h2>
+        <p className="mt-5 text-lg">Estoy abierto a trabajo remoto, proyectos freelance y colaboraciones.</p>
+        <a href="mailto:juanjoseca70@gmail.com" className="mt-8 inline-block break-all font-display text-2xl font-bold underline md:text-4xl">
+          juanjoseca70@gmail.com
+        </a>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="https://wa.me/573175625084" target="_blank" rel="noopener noreferrer" className="btn bg-ink text-white">Escribir por WhatsApp</a>
+          <a href="https://github.com/JJCD-2005" target="_blank" rel="noopener noreferrer" className="btn border-2 border-ink">Ver GitHub</a>
         </div>
       </div>
     </section>

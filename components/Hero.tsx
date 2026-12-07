@@ -1,89 +1,46 @@
-"use client";
-import { motion } from "framer-motion";
-import { Download, ChevronDown, Sparkles } from "lucide-react";
+// Topología en estrella: cada nodo es un área de trabajo
+const nodes = [
+  { x: 80, y: 70, label: "Redes" },
+  { x: 400, y: 60, label: "Seguridad" },
+  { x: 420, y: 320, label: "Python" },
+  { x: 90, y: 340, label: "Web" },
+  { x: 250, y: 400, label: "IA" },
+];
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[90vh] flex flex-col items-center justify-center px-6 overflow-hidden">
-      {/* Luces de fondo (Glow effects) */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] -z-10" />
-      <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-blue-600/5 rounded-full blur-[100px] -z-10" />
+    <section id="inicio" className="overflow-hidden bg-cobalt text-white">
+      <div className="wrap grid items-center gap-8 py-14 md:grid-cols-[1.15fr_1fr] md:py-24">
+        <div>
+          <h1 className="text-6xl leading-[0.92] sm:text-7xl lg:text-8xl">Juan José Cadavid</h1>
+          <p className="mt-6 max-w-md text-lg text-white/90 md:text-xl">
+            Conecto redes, protejo servicios y construyo aplicaciones con Python. Estoy por graduarme de Ingeniería de Sistemas en la Universidad Libre, en Pereira.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href="#proyectos" className="btn bg-cable text-ink">Ver proyectos</a>
+            <a href="/hoja-de-vida.pdf" download="CV_Juan_Jose_Cadavid.pdf" className="btn border-2 border-white/60">Descargar CV</a>
+          </div>
+        </div>
 
-      <div className="max-w-4xl mx-auto text-center">
-        {/* Badge superior animado */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/50 border border-slate-800 mb-8 backdrop-blur-sm"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
-          </span>
-          <span className="text-xs font-mono text-cyan-400 uppercase tracking-[0.2em]">
-            SÉPTIMO SEMESTRE | SISTEMAS
-          </span>
-        </motion.div>
-        
-        {/* Título Principal con Gradiente */}
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-6xl md:text-8xl font-black text-white tracking-tighter leading-[0.9] mb-6"
-        >
-          Ingeniería que <br/>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-cyan-500 to-blue-600">
-            escala ideas.
-          </span>
-        </motion.h1>
-
-        {/* Descripción Breve */}
-        <motion.p 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="mt-4 text-slate-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed font-light"
-        >
-          Desarrollador enfocado en software seguro, visión artificial y 
-          arquitecturas escalables. Estudiante de la Universidad Libre.
-        </motion.p>
-
-        {/* Botones de Acción */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="mt-12 flex flex-wrap justify-center gap-5"
-        >
-          <a 
-            href="#proyectos"
-            className="group px-8 py-4 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-2xl transition-all shadow-lg shadow-cyan-900/20 flex items-center gap-2"
-          >
-            Explorar Proyectos
-            <ChevronDown size={18} className="group-hover:translate-y-1 transition-transform" />
-          </a>
-          
-          <a 
-            href="/hoja-de-vida.pdf" 
-            download="CV_Juan_Jose.pdf"
-            className="px-8 py-4 bg-slate-900 border border-slate-800 hover:border-slate-700 text-white font-bold rounded-2xl transition-all flex items-center gap-2 group"
-          >
-            <Download size={18} className="text-cyan-500 group-hover:scale-110 transition-transform" />
-            Descargar CV
-          </a>
-        </motion.div>
+        <svg viewBox="0 0 500 460" role="img" aria-label="Diagrama de red que une redes, seguridad, Python, web e inteligencia artificial" className="mx-auto w-full max-w-md">
+          {nodes.map((n, i) => (
+            <g key={n.label} fill="none" strokeWidth="3">
+              <path d={`M250 215 L${n.x} ${n.y}`} stroke="white" strokeOpacity="0.35" />
+              <path d={`M250 215 L${n.x} ${n.y}`} pathLength={100} stroke="#ffc62b" strokeWidth="10" strokeLinecap="round" className="packet" style={{ animationDelay: `${i * -0.6}s` }} />
+            </g>
+          ))}
+          <rect x="185" y="185" width="130" height="60" rx="8" fill="#0c1440" />
+          {Array.from({ length: 12 }, (_, i) => (
+            <rect key={i} x={197 + (i % 6) * 18} y={i < 6 ? 199 : 219} width="12" height="12" rx="2" fill={i % 5 === 0 ? "#ffc62b" : "#7f93ee"} />
+          ))}
+          {nodes.map((n) => (
+            <g key={n.label}>
+              <rect x={n.x - 58} y={n.y - 20} width="116" height="40" rx="20" fill="white" />
+              <text x={n.x} y={n.y + 6} textAnchor="middle" fill="#0c1440" fontSize="17" fontWeight="600">{n.label}</text>
+            </g>
+          ))}
+        </svg>
       </div>
-
-      {/* Indicador visual de Scroll (Línea minimalista) */}
-      <motion.div 
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2"
-      >
-        <div className="w-[1px] h-12 bg-gradient-to-b from-cyan-500/50 to-transparent" />
-      </motion.div>
     </section>
   );
 }
